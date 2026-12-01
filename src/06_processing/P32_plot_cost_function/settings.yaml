@@ -1,0 +1,18 @@
+  # --> GENERAL SETTINGS
+project_name: "100_BTK_CHL"
+code_name   : "plot_cost_function"
+
+  # --> SIMULATION DETAILS
+sim_series    : "run_test_"
+sim_name      : "DA_hairpin_multi_trimmed"
+
+                                                         # --> MODULES
+module_path : "/src/06_processing/00_subdomain_module/"  #^ Relative path to the project root
+
+                             # --> INPUT/OUTPUT SETTINGS
+file_name : "LBFGS_result.plt"   #^ Cost data, read from the simulation folder
+plot_dir  : "plot_cost_function" #^ Where to save the plots
+
+  # --> FEATURE TOGGLES (FLAGS)
+flag_output: true
+flag_debug : false

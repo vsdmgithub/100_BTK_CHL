@@ -1,0 +1,42 @@
+  # --> GENERAL SETTINGS
+project_name: "100_BTK_CHL"
+code_name   : "compute_quadrant_pdf"
+
+  # --> SIMULATION DETAILS
+grid_name     : "G_test"
+sim_series    : "run_test_"
+sim_name      : "DA_hairpin_multi_trimmed"
+sim_index     : 1
+
+  # --> TIME DETAILS
+t_start: 0
+t_end  : 400 
+t_skip : 50
+frame0 : 0
+
+                                                         # --> MODULES & RESOURCES
+module_path : "/src/06_processing/00_subdomain_module/"  #^ Relative path to the project root
+rsrc_loc    : "../resources/"                            #^ Location of resources
+
+                      # --> OUTPUT SETTINGS
+out_dir : 'quadrant_pdf'  # Where to save the joint pdf data
+
+  # --> REGION OF INTEREST (wall units)
+yp_min      : 3.0       #^ Lower limit of y^+ (distance from the wall)
+yp_max      : 150.0     #^ Upper limit of y^+ (distance from the wall)
+wall_option : 'bottom'    #^ Options: 'bottom', 'top', 'both'
+
+  # --> JOINT PDF BINS (wall units, symmetric about 0 -> quadrants are bin-aligned)
+u_lim  : 10.0   #^ u' bins span [-u_lim, u_lim]
+v_lim  : 6.0    #^ v' bins span [-v_lim, v_lim]
+n_bu   : 80     #^ Number of u' bins (even -> 0 is a bin edge)
+n_bv   : 48     #^ Number of v' bins (even -> 0 is a bin edge)
+
+  # --> FEATURE TOGGLES (FLAGS)
+flag_output  : true
+flag_debug   : true
+flag_timeAvg : true     #^ Combine all instantaneous pdfs into a time-averaged pdf
+
+  # --> PARALLELISM SETTINGS
+use_parallel: true
+num_workers : 8
